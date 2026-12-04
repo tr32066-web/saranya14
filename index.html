@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio | ศรัญญา ศุภมานพ - โรงเรียนธัญรัตน์</title>
+    <!-- ฟอนต์ Prompt รองรับภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #1e40af;      /* น้ำเงินเข้ม */
+            --secondary-blue: #3b82f6;    /* น้ำเงินสดใส */
+            --light-blue: #eff6ff;        /* ฟ้าอ่อนพื้นหลัง */
+            --accent-blue: #dbeafe;       /* ฟ้าอ่อนสำหรับขอบ/ป้าย */
+            --tu-gold: #f59e0b;           /* สีทองเสริมความโดดเด่นให้ตรา มธ. */
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --shadow: 0 12px 28px -5px rgba(30, 64, 175, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* แถบเมนูนำทาง (Navbar) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .nav-tu-logo {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-blue);
+        }
+
+        .btn-github-nav {
+            background-color: var(--primary-blue);
+            color: var(--white) !important;
+            padding: 0.5rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.9rem !important;
+            transition: background 0.3s, transform 0.2s !important;
+        }
+
+        .btn-github-nav:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* ปุ่มเมนูมือถือ */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* โครงสร้างแต่ละส่วน */
+        section {
+            padding: 5.5rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 1. ส่วนหน้าแรก (Hero Section) */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            padding-top: 7rem;
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            max-width: 100%;
+            padding-left: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+            padding-right: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+        }
+
+        .hero-content {
+            flex: 1.1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent-blue);
+            color: var(--primary-blue);
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.75rem;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero-content p {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 560px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 0.8rem 1.75rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.8rem 1.75rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 0.85;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card-visual {
+            width: 325px;
+            background: linear-gradient(155deg, #172554 0%, var(--primary-blue) 55%, var(--secondary-blue) 100%);
+            border-radius: 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .tu-emblem-wrapper {
+            width: 128px;
+            height: 128px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--tu-gold);
+        }
+
+        .tu-emblem-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .tu-faculty-pill {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 0.85rem;
+            line-height: 1.45;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* 2. ส่วนแนะนำตัว (About) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .about-box {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .about-box h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .info-list strong {
+            color: var(--primary-blue);
+            min-width: 130px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--accent-blue);
+        }
+
+        /* 3. ส่วนผลงาน (Projects) */
+        #projects {
+            background-color: var(--light-blue);
+            max-width: 100%;
+            padding-left: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+            padding-right: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-banner {
+            height: 150px;
+            background: linear-gradient(120deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-category {
+            font-size: 0.8rem;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-body h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .project-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            flex: 1;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 4. ส่วนกิจกรรม (Activities) */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .activity-item {
+            background-color: var(--white);
+            border-left: 5px solid var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-date {
+            font-size: 0.85rem;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-item h3 {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .activity-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer) */
+        footer {
+            background: linear-gradient(180deg, var(--primary-blue) 0%, #172554 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 3.25rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .footer-tu-badge {
+            width: 64px;
+            height: 64px;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 7px;
+            margin: 0 auto 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--tu-gold);
+        }
+
+        .footer-tu-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .footer-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.25rem 0;
+        }
+
+        .footer-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 1.5rem;
+        }
+
+        /* รองรับหน้าจอโทรศัพท์มือถือ (Responsive) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            #home {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 6.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-list li {
+                flex-direction: column;
+                gap: 0.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูนำทางพร้อมตรามหาวิทยาลัยธรรมศาสตร์ -->
+    <header>
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Emblem_of_Thammasat_University.svg" 
+                     alt="ตรามหาวิทยาลัยธรรมศาสตร์" 
+                     class="nav-tu-logo"
+                     onerror="this.style.display='none'">
+                <span>Saranya.Portfolio</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">แนะนำตัว</a></li>
+                <li><a href="#projects">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li>
+                    <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer" class="btn-github-nav">
+                        GitHub ↗
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. หน้าแรก -->
+    <section id="home">
+        <div class="hero-content">
+            <span class="badge">E-Portfolio • โรงเรียนธัญรัตน์</span>
+            <h1>สวัสดีค่ะ ดิฉัน<br><span>ศรัญญา ศุภมานพ</span></h1>
+            <p>
+                นักเรียนแผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ <strong>โรงเรียนธัญรัตน์</strong> ที่มีความหลงใหลในการสื่อสาร การเล่าเรื่อง และสื่อดิจิทัล มุ่งมั่นศึกษาต่อใน<strong>คณะวารสารศาสตร์และสื่อสารมวลชน มหาวิทยาลัยธรรมศาสตร์</strong>
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">ดูผลงานทั้งหมด</a>
+                <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                    เปิดดู GitHub ↗
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="profile-card-visual">
+                <!-- ตราสัญลักษณ์มหาวิทยาลัยธรรมศาสตร์ -->
+                <div class="tu-emblem-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Emblem_of_Thammasat_University.svg" 
+                         alt="ตราสัญลักษณ์มหาวิทยาลัยธรรมศาสตร์"
+                         onerror="this.outerHTML='<span style=\'color:#1e40af;font-weight:700;font-size:1.4rem;\'>มธ.</span>'">
+                </div>
+                <h3 style="font-size: 1.3rem;">ศรัญญา ศุภมานพ</h3>
+                <p style="font-size: 0.9rem; opacity: 0.92; margin-top: 0.25rem;">
+                    โรงเรียนธัญรัตน์<br>
+                    แผนการเรียน วิทยาศาสตร์-คณิตศาสตร์
+                </p>
+                <div class="tu-faculty-pill">
+                    <strong>คณะวารสารศาสตร์และสื่อสารมวลชน</strong><br>
+                    มหาวิทยาลัยธรรมศาสตร์
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. แนะนำตัว -->
+    <section id="about">
+        <div class="section-title">
+            <h2>แนะนำตัว</h2>
+            <p>ผสานกระบวนการคิดวิเคราะห์แบบสายวิทย์ เข้ากับความคิดสร้างสรรค์ด้านการสื่อสาร</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-box">
+                <h3>ข้อมูลส่วนตัวและการศึกษา</h3>
+                <ul class="info-list">
+                    <li><strong>ชื่อ-นามสกุล:</strong> ศรัญญา ศุภมานพ</li>
+                    <li><strong>สถานศึกษา:</strong> โรงเรียนธัญรัตน์</li>
+                    <li><strong>แผนการเรียน:</strong> วิทยาศาสตร์-คณิตศาสตร์</li>
+                    <li><strong>คณะที่สนใจ:</strong> คณะวารสารศาสตร์และสื่อสารมวลชน</li>
+                    <li><strong>มหาวิทยาลัย:</strong> มหาวิทยาลัยธรรมศาสตร์</li>
+                    <li><strong>ความสนใจพิเศษ:</strong> การผลิตสื่อดิจิทัล วารสารศาสตร์ข้อมูล (Data Journalism) และการเล่าเรื่อง</li>
+                </ul>
+            </div>
+            <div class="about-box">
+                <h3>ทักษะและความสามารถ</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    ทักษะจากการเรียนสายวิทยาศาสตร์-คณิตศาสตร์ โรงเรียนธัญรัตน์ และการทำกิจกรรมด้านสื่อสารมวลชน:
+                </p>
+                <div class="skills-tags">
+                    <span class="skill-tag">การคิดวิเคราะห์ข้อมูล (Analytical Thinking)</span>
+                    <span class="skill-tag">การเขียนบทความและข่าว</span>
+                    <span class="skill-tag">การผลิตสื่อวิดีโอและพอดแคสต์</span>
+                    <span class="skill-tag">การออกแบบกราฟิก (Canva / Figma)</span>
+                    <span class="skill-tag">พื้นฐาน HTML / CSS / JavaScript</span>
+                    <span class="skill-tag">การนำเสนอและสื่อสารในที่สาธารณะ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ผลงาน -->
+    <section id="projects">
+        <div class="section-title">
+            <h2>ผลงานเด่น</h2>
+            <p>ตัวอย่างผลงานด้านการสื่อสาร สื่อดิจิทัล และโครงงานบูรณาการ</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-banner">📰</div>
+                <div class="project-body">
+                    <span class="project-category">Data Journalism &amp; Infographic</span>
+                    <h3>บทความวิเคราะห์ข้อมูลสิ่งแวดล้อมรอบโรงเรียนธัญรัตน์</h3>
+                    <p>นำทักษะการเก็บสถิติจากสายวิทย์-คณิต มาเรียบเรียงเป็นอินโฟกราฟิกและบทความเชิงข่าวที่อ่านเข้าใจง่าย</p>
+                    <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                        ดูรายละเอียดบน GitHub →
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">🎬</div>
+                <div class="project-body">
+                    <span class="project-category">Digital Media &amp; Storytelling</span>
+                    <h3>หนังสั้นสารคดี "เสียงจากเยาวชนยุคดิจิทัล"</h3>
+                    <p>รับหน้าที่เขียนบทและตัดต่อวิดีโอสารคดีสั้น สะท้อนมุมมองการรู้เท่าทันสื่อของนักเรียนระดับมัธยมปลาย</p>
+                    <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                        ดูรายละเอียดบน GitHub →
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">💻</div>
+                <div class="project-body">
+                    <span class="project-category">Web Development</span>
+                    <h3>เว็บไซต์ E-Portfolio ส่วนตัว</h3>
+                    <p>พัฒนาเว็บไซต์รวบรวมผลงานด้วย HTML, CSS และ JavaScript เพื่อนำเสนอตัวตนและเผยแพร่ผ่าน GitHub Pages</p>
+                    <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                        ดูซอร์สโค้ดบน GitHub →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. กิจกรรม -->
+    <section id="activities">
+        <div class="section-title">
+            <h2>กิจกรรมและประสบการณ์</h2>
+            <p>การเข้าร่วมค่ายวิชาการและกิจกรรมพัฒนาศักยภาพด้านสื่อสารมวลชน</p>
+        </div>
+        <div class="timeline">
+            <div class="activity-item">
+                <div class="activity-date">ปีการศึกษา 2568</div>
+                <h3>เข้าร่วมค่ายเปิดบ้านและอบรมเชิงปฏิบัติการด้านวารสารศาสตร์</h3>
+                <p>เรียนรู้กระบวนการผลิตข่าว การสื่อสารเชิงกลยุทธ์ และฝึกปฏิบัติการเล่าเรื่องผ่านสื่อยุคใหม่</p>
+            </div>
+            <div class="activity-item">
+                <div class="activity-date">ปีการศึกษา 2568</div>
+                <h3>ฝ่ายประชาสัมพันธ์และผลิตสื่อ กิจกรรมโรงเรียนธัญรัตน์</h3>
+                <p>ดูแลการออกแบบโปสเตอร์ประชาสัมพันธ์ เขียนคอนเทนต์ และบันทึกภาพกิจกรรมสำคัญของโรงเรียนธัญรัตน์</p>
+            </div>
+            <div class="activity-item">
+                <div class="activity-date">ปีการศึกษา 2567</div>
+                <h3>นำเสนอโครงงานวิทยาศาสตร์บูรณาการ</h3>
+                <p>ฝึกทักษะการสื่อสารเรื่องราวทางวิทยาศาสตร์ที่ซับซ้อนให้บุคคลทั่วไปเข้าใจได้ง่ายภายในเวลาที่จำกัด</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-tu-badge">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Emblem_of_Thammasat_University.svg" 
+                     alt="ตรามหาวิทยาลัยธรรมศาสตร์"
+                     onerror="this.style.display='none'">
+            </div>
+            <h3>ศรัญญา ศุภมานพ</h3>
+            <p>โรงเรียนธัญรัตน์ • แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์</p>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-top: 0.25rem;">
+                คณะวารสารศาสตร์และสื่อสารมวลชน มหาวิทยาลัยธรรมศาสตร์
+            </p>
+            <div class="footer-links">
+                <a href="mailto:saranya.portfolio@example.com">อีเมล: saranya.portfolio@example.com</a>
+                <a href="https://github.com/saranya-portfolio" target="_blank" rel="noopener noreferrer">GitHub: github.com/saranya-portfolio</a>
+            </div>
+            <p class="copyright">© 2026 ศรัญญา ศุภมานพ — สร้างเพื่อการศึกษาและการเผยแพร่ผลงานสาธารณะ</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับเมนูบนมือถือ -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
